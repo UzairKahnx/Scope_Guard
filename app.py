@@ -504,15 +504,7 @@ def screen_review():
             st.session_state.validation = validate_project(
                 contract_text=project.contract_text,
                 messages=project.messages,
-                invoices=[{
-                    "invoice_id": i.get("invoice_id", ""),
-                    "amount": i.get("amount", 0),
-                    "currency": i.get("currency", "USD"),
-                    "issued": i.get("issued", ""),
-                    "due": i.get("due", ""),
-                    "paid_date": i.get("paid_date", ""),
-                    "status": i.get("status", "open"),
-                } for i in project.invoices],
+                invoices=[_invoice_to_dict(i) for i in project.invoices],
                 timelog=project.timelog,
                 profile=project.profile,
             )
@@ -759,6 +751,15 @@ def screen_report():
                 del st.session_state[k]
             _init_state()
             _nav("landing", 1)
+
+
+def _invoice_to_dict(i: Any) -> dict:
+    """Normalize an invoice (plain dict or Pydantic Invoice model) to a dict."""
+    if hasattr(i, "model_dump"):
+        return i.model_dump()
+    if hasattr(i, "dict"):
+        return i.dict()
+    return dict(i)
 
 
 def _money(value: Any) -> float:
