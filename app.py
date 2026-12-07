@@ -87,8 +87,8 @@ def _read_template(name: str) -> bytes:
     return (TEMPLATES_DIR / name).read_bytes()
 
 
-def _csv_download_button(label: str, filename: str, content: str):
-    st.download_button(label, data=content, file_name=filename, mime="text/csv")
+def _csv_download_button(label: str, filename: str, content: str, key: str | None = None):
+    st.download_button(label, data=content, file_name=filename, mime="text/csv", key=key)
 
 
 def _kpi_card(label: str, value: str, delta: str | None = None):
@@ -154,10 +154,11 @@ def screen_landing():
 
     c1, c2 = st.columns([1.2, 1])
     with c1:
-        if st.button("🚀 Analyze my project", type="primary", use_container_width=True):
+        if st.button("🚀 Analyze my project", type="primary", use_container_width=True,
+                     key="btn_analyze_my_project"):
             _nav("input", 1)
     with c2:
-        if st.button("📦 Try sample project", use_container_width=True):
+        if st.button("📦 Try sample project", use_container_width=True, key="btn_sample"):
             _load_sample()
             _nav("input", 1)
 
@@ -245,11 +246,12 @@ def screen_input():
     c1, c2 = st.columns([1, 1])
     with c1:
         for name in ["messages_template.csv", "timelog_template.csv", "invoices_template.csv"]:
-            _csv_download_button(f"⬇️ {name}", name, _read_template(name).decode("utf-8"))
+            _csv_download_button(f"⬇️ {name}", name, _read_template(name).decode("utf-8"),
+                                 key=f"dl_{name}")
     with c2:
         ready = st.session_state.project_input is not None
         if st.button("➡ Continue →", type="primary", use_container_width=True,
-                     disabled=not ready):
+                     disabled=not ready, key="btn_continue"):
             _nav("review", 2)
     if not ready:
         st.caption("Upload, paste, or fill in your project data to continue.")
@@ -281,11 +283,11 @@ def _input_upload_tab():
     with st.expander("Profile (hourly rate, tone, late-fee policy)", expanded=True):
         col1, col2, col3 = st.columns(3)
         with col1:
-            rate = st.number_input("Hourly rate ($)", min_value=0.0, value=75.0, step=5.0)
+            rate = st.number_input("Hourly rate ($)", min_value=0.0, value=75.0, step=5.0, key="up_rate")
         with col2:
-            tone = st.selectbox("Tone", ["professional", "friendly"], index=0)
+            tone = st.selectbox("Tone", ["professional", "friendly"], index=0, key="up_tone")
         with col3:
-            late_fee = st.number_input("Late fee %", min_value=0.0, max_value=100.0, value=5.0, step=1.0)
+            late_fee = st.number_input("Late fee %", min_value=0.0, max_value=100.0, value=5.0, step=1.0, key="up_late_fee")
 
     if st.button("Load uploaded files", type="primary", key="btn_load_upload"):
         if not contract_file or not messages_file:
@@ -367,9 +369,9 @@ def _input_paste_tab():
     with st.expander("Profile", expanded=True):
         col1, col2 = st.columns(2)
         with col1:
-            rate = st.number_input("Hourly rate ($)", min_value=0.0, value=75.0, step=5.0)
+            rate = st.number_input("Hourly rate ($)", min_value=0.0, value=75.0, step=5.0, key="paste_rate")
         with col2:
-            tone = st.selectbox("Tone", ["professional", "friendly"], index=0)
+            tone = st.selectbox("Tone", ["professional", "friendly"], index=0, key="paste_tone")
 
     if st.button("Load pasted text", type="primary", key="btn_load_paste"):
         if not contract_text.strip() or not messages_text.strip():
@@ -472,7 +474,7 @@ def screen_review():
     project = st.session_state.project_input
     if not project:
         st.error("No project loaded. Go back to Step 1.")
-        if st.button("← Input"):
+        if st.button("← Input", key="rev_no_project_back"):
             _nav("input", 1)
         return
 
@@ -537,12 +539,12 @@ def screen_review():
     )
     c1, c2 = st.columns(2)
     with c1:
-        if st.button("← Back", use_container_width=True):
+        if st.button("← Back", use_container_width=True, key="rev_back"):
             _nav("input", 1)
     with c2:
         can_run = st.session_state.validation and st.session_state.validation.can_run
         if st.button("▶ Run analysis →", type="primary", use_container_width=True,
-                     disabled=not can_run):
+                     disabled=not can_run, key="rev_run"):
             _nav("analysis", 3)
 
 # --------------------------------------------------------------------------- #
@@ -573,7 +575,7 @@ def screen_analysis():
 
     if cancel:
         st.warning("Run cancelled.")
-        if st.button("← Back to input"):
+        if st.button("← Back to input", key="an_cancel_back"):
             _nav("input", 1)
         return
 
@@ -589,7 +591,7 @@ def screen_analysis():
                 st.session_state.run_events = events
             except Exception as exc:  # noqa: BLE001
                 st.error(f"Analysis failed: {exc}")
-                if st.button("← Back"):
+                if st.button("← Back", key="an_err_back"):
                     _nav("review", 2)
                 return
     else:
@@ -605,14 +607,15 @@ def screen_analysis():
         st.success("Analysis complete.")
         c1, c2 = st.columns(2)
         with c1:
-            if st.button("← Back", use_container_width=True):
+            if st.button("← Back", use_container_width=True, key="an_back"):
                 _nav("review", 2)
         with c2:
-            if st.button("View report →", type="primary", use_container_width=True):
+            if st.button("View report →", type="primary", use_container_width=True,
+                         key="an_view_report"):
                 _nav("report", 4)
     elif summary:
         st.error(summary.get("error", "Analysis failed."))
-        if st.button("← Back"):
+        if st.button("← Back", key="an_fail_back"):
             _nav("review", 2)
 
 # --------------------------------------------------------------------------- #
@@ -625,7 +628,7 @@ def screen_report():
     project = st.session_state.project_input
     if not summary or not project:
         st.error("No results available.")
-        if st.button("← Input"):
+        if st.button("← Input", key="rep_no_results_back"):
             _nav("input", 1)
         return
 
@@ -657,7 +660,7 @@ def screen_report():
     with tabs[2]:
         st.subheader("Scope-creep log")
         if summary.get("change_order_drafts"):
-            for cd in summary["change_order_drafts"]:
+            for idx, cd in enumerate(summary["change_order_drafts"]):
                 c1, c2, c3, c4 = st.columns([3, 1.5, 1.5, 2])
                 with c1:
                     st.write(cd["request"][:100])
@@ -667,7 +670,7 @@ def screen_report():
                     st.write(f"{cd['hours']} h")
                 with c4:
                     st.write(f"${cd['price']['total_price']:,.2f}")
-                with st.expander("View evidence message"):
+                with st.expander("View evidence message", key=f"exp_ev_{idx}"):
                     st.write(cd["request"])
         else:
             st.info("No out-of-scope requests found.")
@@ -675,25 +678,25 @@ def screen_report():
     with tabs[3]:
         st.subheader("Ready-to-send change-order drafts")
         if summary.get("change_order_drafts"):
-            for cd in summary["change_order_drafts"]:
+            for idx, cd in enumerate(summary["change_order_drafts"]):
                 with st.container():
                     st.markdown(f"**{cd['request'][:80]}**")
                     st.caption(f"Clause: {cd.get('clause')} | ${cd['price']['total_price']:,.2f}")
                     st.markdown("```markdown\n" + cd["draft"] + "\n```")
                     b1, b2, b3 = st.columns(3)
                     with b1:
-                        st.button("📋 Copy", key=f"copy_co_{cd['request'][:20]}")
+                        st.button("📋 Copy", key=f"copy_co_{idx}_{cd['request'][:15]}")
                     with b2:
-                        st.button("✏️ Edit", key=f"edit_co_{cd['request'][:20]}")
+                        st.button("✏️ Edit", key=f"edit_co_{idx}_{cd['request'][:15]}")
                     with b3:
-                        st.button("🔄 Regenerate tone", key=f"regen_co_{cd['request'][:20]}")
+                        st.button("🔄 Regenerate tone", key=f"regen_co_{idx}_{cd['request'][:15]}")
         else:
             st.info("No change orders required.")
 
     with tabs[4]:
         st.subheader("Collections plan")
         if summary.get("reminder_drafts"):
-            for rd in summary["reminder_drafts"]:
+            for idx, rd in enumerate(summary["reminder_drafts"]):
                 with st.container():
                     c1, c2, c3 = st.columns([2, 1, 2])
                     with c1:
@@ -705,9 +708,9 @@ def screen_report():
                     st.markdown("```markdown\n" + rd["draft"] + "\n```")
                     b1, b2 = st.columns(2)
                     with b1:
-                        st.button("📋 Copy", key=f"copy_rem_{rd['invoice']}")
+                        st.button("📋 Copy", key=f"copy_rem_{idx}_{rd['invoice']}")
                     with b2:
-                        st.button("✏️ Edit", key=f"edit_rem_{rd['invoice']}")
+                        st.button("✏️ Edit", key=f"edit_rem_{idx}_{rd['invoice']}")
         else:
             st.info("No overdue invoices at this run date.")
 
@@ -725,16 +728,18 @@ def screen_report():
     report_text = summary["report"]
     with e1:
         st.download_button("⬇️ Markdown", data=report_text,
-                           file_name=f"report_{project.name}.md", mime="text/markdown")
+                           file_name=f"report_{project.name}.md", mime="text/markdown",
+                           key="btn_dl_md")
     with e2:
         # CSV of scope log
         csv_lines = ["request,clause,hours,price"]
         for cd in summary.get("change_order_drafts", []):
             csv_lines.append(f"{cd['request']},{cd.get('clause','')},{cd['hours']},{cd['price']['total_price']}")
         st.download_button("⬇️ CSV", data="\n".join(csv_lines),
-                           file_name=f"scope_log_{project.name}.csv", mime="text/csv")
+                           file_name=f"scope_log_{project.name}.csv", mime="text/csv",
+                           key="btn_dl_csv")
     with e3:
-        st.button("⬇️ PDF", disabled=True, help="PDF export coming in v1.2")
+        st.button("⬇️ PDF", disabled=True, help="PDF export coming in v1.2", key="btn_dl_pdf")
 
     st.markdown("""
     <div class="disclaimer">
@@ -745,10 +750,11 @@ def screen_report():
 
     c1, c2 = st.columns(2)
     with c1:
-        if st.button("← Back to review", use_container_width=True):
+        if st.button("← Back to review", use_container_width=True, key="rep_back"):
             _nav("review", 2)
     with c2:
-        if st.button("🆕 New analysis", type="primary", use_container_width=True):
+        if st.button("🆕 New analysis", type="primary", use_container_width=True,
+                     key="rep_new"):
             for k in list(st.session_state.keys()):
                 del st.session_state[k]
             _init_state()
@@ -770,17 +776,17 @@ def sidebar():
         st.markdown("### 🛡️ ScopeGuard")
         st.caption("v1.1 — Revenue Protection")
         st.markdown("---")
-        if st.button("🏠 Home", use_container_width=True):
+        if st.button("🏠 Home", use_container_width=True, key="sb_home"):
             _nav("landing", 1)
-        if st.button("🆕 New analysis", use_container_width=True):
+        if st.button("🆕 New analysis", use_container_width=True, key="sb_new"):
             _nav("input", 1)
-        if st.button("📦 Sample project", use_container_width=True):
+        if st.button("📦 Sample project", use_container_width=True, key="sb_sample"):
             _load_sample()
             _nav("input", 1)
-        if st.button("🕒 Past runs", use_container_width=True):
+        if st.button("🕒 Past runs", use_container_width=True, key="sb_past"):
             st.info("Past runs coming in v1.2 (data/user_runs/)")
         st.markdown("---")
-        if st.button("❓ Help", use_container_width=True):
+        if st.button("❓ Help", use_container_width=True, key="sb_help"):
             st.info("Upload a contract + messages, then run. Read-only — nothing is sent automatically.")
 
 
