@@ -42,3 +42,6 @@ htmlcov/
 outputs/*.md
 outputs/*.json
 outputs/*.csv
+
+# Generated evaluation artifacts
+evaluation/results/*.json
