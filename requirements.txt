@@ -1,0 +1,14 @@
+# Core runtime dependencies
+crewai>=1.0.0
+crewai-tools>=1.0.0
+rapidfuzz>=3.0
+pandas>=2.0
+pydantic>=2.0
+pyyaml>=6.0
+python-dotenv>=1.0
+
+# Demo UI (Streamlit)
+streamlit>=1.20
+
+# Tests (optional; install with -r requirements.txt for local dev)
+pytest>=7.0
