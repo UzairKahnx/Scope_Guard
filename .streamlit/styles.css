@@ -1,0 +1,149 @@
+/* ScopeGuard v1.1 — fintech-meets-productivity design system */
+
+:root {
+  --sg-indigo: #1e3a8a;
+  --sg-indigo-light: #3b82f6;
+  --sg-teal: #0d9488;
+  --sg-amber: #d97706;
+  --sg-red: #dc2626;
+  --sg-slate: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --radius: 10px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+html, body, [class*="stApp"] {
+  background: var(--bg) !important;
+  color: var(--textColor) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif !important;
+}
+
+.stApp {
+  background: var(--bg);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+  background: #ffffff !important;
+  border-right: 1px solid var(--border);
+}
+section[data-testid="stSidebar"] .stButton > button {
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius);
+}
+
+/* Headers */
+h1, h2, h3 {
+  color: var(--sg-indigo) !important;
+  font-weight: 700;
+}
+
+/* KPI cards */
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+.kpi-card .value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--sg-indigo);
+}
+.kpi-card .label {
+  font-size: 0.875rem;
+  color: var(--sg-slate);
+  margin-top: 0.25rem;
+}
+
+/* Status chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.chip-in { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.chip-out { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.chip-amb { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+/* Cards */
+.message-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.message-card pre {
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+/* Buttons */
+.stButton > button[kind="primary"] {
+  background: var(--sg-indigo) !important;
+  border: none !important;
+  border-radius: var(--radius) !important;
+  font-weight: 700 !important;
+  padding: 0.6rem 1.5rem !important;
+}
+.stButton > button[kind="primary"]:hover {
+  background: #1e40af !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0.5rem;
+}
+.stTabs [data-baseweb="tab"] {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) !important;
+  color: var(--sg-slate);
+  font-weight: 600;
+}
+.stTabs [aria-selected="true"] {
+  background: var(--sg-indigo) !important;
+  color: #fff !important;
+}
+
+/* Expander */
+.streamlit-expanderHeader {
+  font-weight: 600;
+  color: var(--sg-indigo);
+}
+
+/* Disclaimer */
+.disclaimer {
+  font-size: 0.75rem;
+  color: var(--sg-slate);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--sg-slate);
+}
+
+/* Hide Streamlit branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
