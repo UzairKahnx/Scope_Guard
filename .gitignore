@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment / secrets (never commit real .env)
+.env
+.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints
+
+# Coverage / caches
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Generated runtime outputs (kept out of git; see outputs/.gitkeep)
+outputs/*.md
+outputs/*.json
+outputs/*.csv
