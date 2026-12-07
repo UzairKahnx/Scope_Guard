@@ -45,3 +45,6 @@ outputs/*.csv
 
 # Generated evaluation artifacts
 evaluation/results/*.json
+
+# Private user runs (never commit user data)
+data/user_runs/

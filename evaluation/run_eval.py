@@ -12,6 +12,7 @@ Writes results to evaluation/results/ and prints a metrics table.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -47,7 +48,7 @@ REQUIRED_SECTIONS = [
 ]
 
 
-def _load_ground_truth():
+def _load_ground_truth(path: Path = GROUND_TRUTH):
     rows = []
     with open(GROUND_TRUTH, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -94,17 +95,24 @@ def _predict_label(project_dir, text):
     return out["label"]
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="ScopeGuard evaluation")
+    parser.add_argument("--project", help="Single project id to evaluate (default: all 5)")
+    parser.add_argument("--truth", help="Ground truth CSV path")
+    args = parser.parse_args(argv)
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    gt_rows = _load_ground_truth()
+    truth_path = Path(args.truth) if args.truth else GROUND_TRUTH
+    gt_rows = _load_ground_truth(truth_path)
     gt_by_text = {}
     for r in gt_rows:
         gt_by_text[(r["project_id"], r["text"])] = r["true_label"]
 
+    projects = [args.project] if args.project else PROJECTS
     results = []
     all_true, all_pred = [], []
 
-    for pid in PROJECTS:
+    for pid in projects:
         project_dir = REPO_ROOT / "data" / "projects" / pid
         t0 = time.perf_counter()
         summary = run_deterministic(load_project(str(project_dir)))

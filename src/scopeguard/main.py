@@ -551,26 +551,65 @@ def run_crew(project: dict[str, Any], run_date: str = DEFAULT_RUN_DATE,
 # --------------------------------------------------------------------------- #
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ScopeGuard revenue protection runner")
-    parser.add_argument("--project", default="data/projects/project_01",
-                        help="Project directory (default: data/projects/project_01)")
-    parser.add_argument("--mode", choices=["deterministic", "crew"],
-                        default="deterministic",
-                        help="Run mode (default: deterministic, no API key needed)")
-    parser.add_argument("--run-date", default=DEFAULT_RUN_DATE,
-                        help="Reference date for overdue calcs (default: 2024-02-12)")
-    parser.add_argument("--output", default=str(DEFAULT_OUTPUT_DIR),
-                        help="Output directory (default: outputs/)")
-    parser.add_argument("--smoke", action="store_true",
-                        help="Smoke test: build the crew and run the deterministic pipeline")
+    sub = parser.add_subparsers(dest="command")
+
+    # --- `run` (default behavior) ---
+    run_p = sub.add_parser("run", help="Run analysis on a project")
+    run_p.add_argument("--project", default="data/projects/project_01",
+                       help="Project directory")
+    run_p.add_argument("--mode", choices=["deterministic", "crew"],
+                       default="deterministic",
+                       help="Run mode (default: deterministic, no API key needed)")
+    run_p.add_argument("--run-date", default=DEFAULT_RUN_DATE,
+                       help="Reference date for overdue calcs")
+    run_p.add_argument("--output", default=str(DEFAULT_OUTPUT_DIR),
+                       help="Output directory")
+
+    # --- `validate` ---
+    val_p = sub.add_parser("validate", help="Validate a project without LLM")
+    val_p.add_argument("--project", required=True, help="Project directory")
+
+    # --- `eval` ---
+    eval_p = sub.add_parser("eval", help="Evaluate against ground truth")
+    eval_p.add_argument("--project", required=True, help="Project directory")
+    eval_p.add_argument("--truth", help="Ground truth CSV path")
+
+    # --- `smoke` ---
+    sub.add_parser("smoke", help="Smoke test")
+
     args = parser.parse_args(argv)
 
-    if args.smoke:
-        # Trivial validation: crew constructs (hierarchical wiring) + deterministic run works.
+    if args.command == "smoke" or args.command is None:
         build_crew(verbose=False)
-        summary = run_deterministic(load_project(args.project), run_date=args.run_date,
-                                    output_dir=args.output)
+        project = load_project(getattr(args, "project", "data/projects/project_01"))
+        summary = run_deterministic(project, run_date=getattr(args, "run_date", DEFAULT_RUN_DATE),
+                                    output_dir=getattr(args, "output", str(DEFAULT_OUTPUT_DIR)))
         print(f"[smoke] OK — report written to {summary['report_path']}")
         return 0
+
+    if args.command == "validate":
+        from scopeguard.validation import validate_project
+        project = load_project(args.project)
+        report = validate_project(
+            contract_text=project["contract_text"],
+            messages=[],
+            invoices=[],
+            timelog=[],
+        )
+        print(json.dumps(report.model_dump(), indent=2))
+        return 0 if report.can_run else 1
+
+    if args.command == "eval":
+        # Reuse the evaluation script logic
+        from scopeguard.evaluation.run_eval import main as eval_main
+        sys_argv_backup = sys.argv
+        sys.argv = ["run_eval.py", "--project", args.project]
+        if args.truth:
+            sys.argv += ["--truth", args.truth]
+        try:
+            return eval_main()
+        finally:
+            sys.argv = sys_argv_backup
 
     project = load_project(args.project)
     if args.mode == "crew":
