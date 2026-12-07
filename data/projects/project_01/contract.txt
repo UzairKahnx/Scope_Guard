@@ -1,0 +1,33 @@
+FREELANCE WEBSITE DESIGN AGREEMENT
+==================================
+
+Client: Acme Co.
+Freelancer: Lane Design (freelance web designer)
+Project: Business website
+Date signed: 2024-01-05
+
+1. Scope of work / Deliverables
+   - 5-page website: Home, About, Services, Contact, Blog
+   - Responsive design (mobile + desktop)
+   - Basic SEO setup
+   - Two (2) rounds of revisions included
+
+2. Payment terms
+   - Total project fee: $3,000
+   - 50% ($1,500) due upfront before work begins
+   - 50% ($1,500) due on launch
+   - Invoices payable within 7 days of issue
+
+3. Timeline
+   - Kickoff: 2024-01-08
+   - Launch target: 2024-02-09 (4 weeks)
+
+4. Intellectual property
+   - Upon full payment, copyright transfers to the client.
+
+5. Termination
+   - Either party may terminate with 14 days written notice.
+   - Work completed to date is payable on termination.
+
+Note: This contract intentionally does NOT include a change-order clause
+or a late-fee clause (demonstrates weak-contract risk in the demo).

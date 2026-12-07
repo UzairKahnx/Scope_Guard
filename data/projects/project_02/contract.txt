@@ -1,0 +1,29 @@
+WEBSITE DEVELOPMENT AGREEMENT (STRONG)
+=======================================
+
+Client: Bright Spark Marketing
+Freelancer: Devon Carter (freelance developer)
+Date signed: 2024-02-01
+
+1. Scope of work / Deliverables
+   - E-commerce site: Home, Shop, Product pages, Cart, Checkout, About, Contact (7 pages)
+   - Payment gateway integration (Stripe)
+   - Unlimited revisions during design phase? No: three (3) revision rounds max
+   - Delivery within 6 weeks
+
+2. Payment terms
+   - Total: $4,500
+   - 30% deposit ($1,350) upfront
+   - 40% ($1,800) at milestone 2
+   - 30% ($1,350) on launch
+   - Net 10; late fee of 5% per month on overdue balances
+
+3. Change orders
+   - Any work outside the scope above requires a written change order with price and timeline, signed by both parties.
+
+4. Kill fee / termination
+   - Kill fee: 50% of remaining balance if client cancels after work begins.
+   - 14 days notice to terminate.
+
+5. Intellectual property
+   - Transfers to client upon full payment.

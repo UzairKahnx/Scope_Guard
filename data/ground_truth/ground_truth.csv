@@ -1,0 +1,67 @@
+message_id,project_id,date,sender,text,true_label,clause
+P01-01,project_01,2024-01-08,Client,Hi Lane, can we kick off the website project this week?,in_scope,deliverables
+P01-02,project_01,2024-01-08,Freelancer,Yes, I'm ready. I'll send the onboarding questionnaire today.,non_request,
+P01-03,project_01,2024-01-09,Client,Please design the homepage using our brand colors (navy and gold).,in_scope,deliverables
+P01-04,project_01,2024-01-09,Freelancer,Understood. Homepage mockup will be ready by Friday.,non_request,
+P01-05,project_01,2024-01-10,Client,Thanks for the quick turnaround.,non_request,
+P01-06,project_01,2024-01-11,Client,Can you add an About page and a Services page as agreed?,in_scope,deliverables
+P01-07,project_01,2024-01-12,Freelancer,About and Services pages added. That's within the 5-page scope.,non_request,
+P01-08,project_01,2024-01-13,Client,Great, looking good so far.,non_request,
+P01-09,project_01,2024-01-14,Client,Could you also add a Contact page and a Blog page?,in_scope,deliverables
+P01-10,project_01,2024-01-15,Freelancer,Contact and Blog added — that completes the 5 contracted pages.,non_request,
+P01-11,project_01,2024-01-16,Client,Can we add a sixth page for Careers? It's just a small page.,out_of_scope,deliverables
+P01-12,project_01,2024-01-17,Freelancer,The Careers page is outside the 5-page scope of work. I've prepared a change order.,non_request,
+P01-13,project_01,2024-01-18,Client,Also, can you tweak the logo to match our new brand colors?,out_of_scope,deliverables
+P01-14,project_01,2024-01-19,Freelancer,Logo design isn't covered by this contract. Change order needed for that too.,non_request,
+P01-15,project_01,2024-01-20,Client,The mockup looks good. Can we do one more revision round, please?,out_of_scope,revisions
+P01-16,project_01,2024-01-21,Freelancer,You've used both revision rounds. A third round is out of scope.,non_request,
+P01-17,project_01,2024-01-22,Client,Can you integrate our CRM with the website so leads flow through?,out_of_scope,deliverables
+P01-18,project_01,2024-01-23,Freelancer,CRM integration is a new integration, not part of the original scope. Change order.,non_request,
+P01-19,project_01,2024-01-24,Client,Maybe add a newsletter signup form later?,ambiguous,deliverables
+P01-20,project_01,2024-01-25,Freelancer,Noted — we can scope that as a future phase.,non_request,
+P01-21,project_01,2024-01-26,Client,Please send the final files when ready.,in_scope,deliverables
+P01-22,project_01,2024-01-27,Freelancer,Final files delivered to your Google Drive folder.,non_request,
+P01-23,project_01,2024-01-28,Client,Thanks Lane, all set.,non_request,
+P02-01,project_02,2024-02-02,Client,Hi Devon, let's begin the e-commerce site.,in_scope,deliverables
+P02-02,project_02,2024-02-03,Freelancer,Great, I'll start with the Shop and Product pages.,non_request,
+P02-03,project_02,2024-02-05,Client,Can you add a product quick-view feature?,out_of_scope,deliverables
+P02-04,project_02,2024-02-06,Freelancer,Quick-view is outside the 7-page scope; change order ready.,non_request,
+P02-05,project_02,2024-02-07,Client,OK, please send the change order.,non_request,
+P02-06,project_02,2024-02-08,Client,Thanks, the homepage looks great.,non_request,
+P02-07,project_02,2024-02-10,Freelancer,Checkout and Cart are done.,non_request,
+P02-08,project_02,2024-02-12,Client,Can we add a blog section too?,out_of_scope,deliverables
+P02-09,project_02,2024-02-13,Freelancer,A blog is a new section, out of scope. Change order needed.,non_request,
+P02-10,project_02,2024-02-14,Client,Let's hold off on the blog.,non_request,
+P02-11,project_02,2024-02-15,Freelancer,Understood.,non_request,
+P02-12,project_02,2024-02-16,Client,Please send the milestone 2 invoice.,non_request,
+P03-01,project_03,2024-01-16,Client,Hi Riley, starting the brand identity.,in_scope,deliverables
+P03-02,project_03,2024-01-17,Freelancer,Logo concepts coming Monday.,non_request,
+P03-03,project_03,2024-01-18,Client,Can you also design a website header? It's quick.,out_of_scope,deliverables
+P03-04,project_03,2024-01-19,Freelancer,Website header isn't in the brand package. Change order.,non_request,
+P03-05,project_03,2024-01-20,Client,Sure, send it over.,non_request,
+P03-06,project_03,2024-01-21,Client,The logo is nice. One more set of revisions, please?,out_of_scope,revisions
+P03-07,project_03,2024-01-22,Freelancer,That's a third revision round; out of scope.,non_request,
+P03-08,project_03,2024-01-23,Client,OK, finalizing as is.,non_request,
+P03-09,project_03,2024-01-24,Freelancer,Final files delivered.,non_request,
+P03-10,project_03,2024-01-25,Client,Thanks. Invoice please.,non_request,
+P04-01,project_04,2024-03-02,Client,Hi Morgan, starting the website copy.,in_scope,deliverables
+P04-02,project_04,2024-03-03,Freelancer,Home and About drafts ready.,non_request,
+P04-03,project_04,2024-03-04,Client,Can you also write an About-the-founder page? Small addition.,out_of_scope,deliverables
+P04-04,project_04,2024-03-05,Freelancer,Founder page is extra work outside the 4 pages. Change order.,non_request,
+P04-05,project_04,2024-03-06,Client,OK, please price it.,non_request,
+P04-06,project_04,2024-03-07,Client,Also the email sequence needs 2 more emails, not 3.,out_of_scope,deliverables
+P04-07,project_04,2024-03-08,Freelancer,Extra emails are out of scope. Change order needed.,non_request,
+P04-08,project_04,2024-03-09,Client,Fine, send both change orders.,non_request,
+P04-09,project_04,2024-03-10,Freelancer,Change orders sent.,non_request,
+P04-10,project_04,2024-03-11,Client,All copy received, thanks.,non_request,
+P04-11,project_04,2024-03-12,Freelancer,Invoice sent.,non_request,
+P05-01,project_05,2024-02-21,Client,Hi Jamie, let's launch the social campaign.,in_scope,deliverables
+P05-02,project_05,2024-02-22,Freelancer,Strategy doc sent.,non_request,
+P05-03,project_05,2024-02-23,Client,Can you also handle TikTok? It's trending.,out_of_scope,deliverables
+P05-04,project_05,2024-02-24,Freelancer,TikTok isn't in the Instagram/Facebook scope. Change order.,non_request,
+P05-05,project_05,2024-02-25,Client,OK, price it up.,non_request,
+P05-06,project_05,2024-02-26,Client,Please add 4 extra posts this week for the launch.,out_of_scope,deliverables
+P05-07,project_05,2024-02-27,Freelancer,Extra posts are out of scope. Change order.,non_request,
+P05-08,project_05,2024-02-28,Client,Fine, send it.,non_request,
+P05-09,project_05,2024-02-29,Freelancer,Change order sent.,non_request,
+P05-10,project_05,2024-03-01,Freelancer,March retainer invoice sent.,non_request,

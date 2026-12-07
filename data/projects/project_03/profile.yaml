@@ -1,0 +1,8 @@
+client_name: Nest & Co.
+freelancer_name: Riley Quinn
+hourly_rate: 60
+rush_multiplier: 1.5
+late_fee_percent: 5
+grace_days: 5
+tone: professional
+currency: USD

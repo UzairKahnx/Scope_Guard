@@ -1,0 +1,4 @@
+invoice_id,amount,issued,due,paid_date,status
+INV-001,1500,2024-01-05,2024-01-12,2024-01-10,paid
+INV-002,1500,2024-01-15,2024-01-22,,overdue
+INV-003,500,2024-02-01,2024-02-08,,open

@@ -1,0 +1,8 @@
+client_name: Urban Bean Coffee
+freelancer_name: Morgan Lee
+hourly_rate: 80
+rush_multiplier: 1.75
+late_fee_percent: 5
+grace_days: 7
+tone: friendly
+currency: USD

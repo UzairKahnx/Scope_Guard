@@ -1,0 +1,8 @@
+client_name: Bright Spark Marketing
+freelancer_name: Devon Carter
+hourly_rate: 100
+rush_multiplier: 1.5
+late_fee_percent: 5
+grace_days: 3
+tone: friendly
+currency: USD
